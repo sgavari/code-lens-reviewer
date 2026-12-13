@@ -1,0 +1,56 @@
+name: CodeLens Reviewer
+description: An AI agent that reviews pull requests with Claude and posts inline comments
+branding:
+  icon: eye
+  color: blue
+
+inputs:
+  anthropic-api-key:
+    description: Anthropic API key. Store it as a repository secret.
+    required: true
+  github-token:
+    description: Token used to read the PR and post the review. Needs pull-requests write.
+    default: ${{ github.token }}
+  model:
+    description: Claude model ID
+    default: claude-opus-5-5
+  effort:
+    description: "How much work Claude puts in: low, medium, high, xhigh or max"
+    default: high
+  max-turns:
+    description: Maximum number of model calls per review
+    default: "40"
+  max-comments:
+    description: Maximum number of inline comments per review
+    default: "15"
+  instructions:
+    description: Extra review guidance, such as project conventions
+    default: ""
+  exclude:
+    description: Globs of files to skip, one per line
+    default: |
+      **/package-lock.json
+      **/yarn.lock
+      **/pnpm-lock.yaml
+      **/*.min.js
+      **/dist/**
+  submit-verdict:
+    description: >-
+      Submit the review as APPROVE or REQUEST_CHANGES. When false, the verdict only appears in
+      the summary and the review is a plain comment.
+    default: "false"
+  dry-run:
+    description: Print the review to the job log instead of posting it
+    default: "false"
+
+outputs:
+  verdict:
+    description: APPROVE, COMMENT or REQUEST_CHANGES
+  comment-count:
+    description: Number of inline comments recorded
+  review-url:
+    description: Link to the posted review
+
+runs:
+  using: node24
+  main: dist/index.mjs

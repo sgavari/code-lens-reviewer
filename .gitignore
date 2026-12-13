@@ -1,0 +1,4 @@
+node_modules/
+*.log
+.env
+# dist/ is committed on purpose: GitHub runs the action straight from it.
