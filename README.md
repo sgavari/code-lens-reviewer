@@ -7,7 +7,7 @@ It is an agent rather than a single prompt: Claude decides which files to open a
 ## Set it up
 
 1. Add your Anthropic API key as a repository secret named `ANTHROPIC_API_KEY`.
-2. Add `.github/workflows/review.yml`, replacing `OWNER` with the account that hosts this repository:
+2. Add `.github/workflows/review.yml`:
 
 ```yaml
 name: CodeLens review
@@ -29,7 +29,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-      - uses: OWNER/code-lens-reviewer@main
+      - uses: sgavari/code-lens-reviewer@main
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
