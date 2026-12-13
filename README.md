@@ -100,3 +100,7 @@ npm run build   # commit dist/ afterwards: GitHub runs the action from it
 ```
 
 The end-to-end tests run the whole action against a local server that stands in for GitHub and Claude, so they need no API key.
+
+## License
+
+[MIT](LICENSE)
